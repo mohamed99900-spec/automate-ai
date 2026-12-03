@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<meta name="description" content="منشئ أتمتة بالكلام: اكتب بالعربي اللي عايز يتم أتمتته، والتطبيق يبني السيناريو كامل ويشغّله تجريبي. محرك عربي محلي بدون مفاتيح ولا إنترنت.">
+<title>منشئ أتمتة بالكلام</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"></div>
+
+<header class="appbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="34" height="34" fill="none">
+        <path d="M24 4l6 12 13 2-9.5 9 2.3 13L24 34l-11.8 6 2.3-13L5 18l13-2z" fill="url(#g1)" opacity=".95"/>
+        <path d="M26 15l-9 12h6l-1 8 9-12h-6z" fill="#0b0f14"/>
+        <defs><linearGradient id="g1" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#f3dfa8"/><stop offset=".5" stop-color="#d8b36a"/><stop offset="1" stop-color="#a8792f"/>
+        </linearGradient></defs>
+      </svg>
+    </span>
+    <div class="brand-text">
+      <h1>منشئ أتمتة بالكلام</h1>
+      <p>محرك عربي محلي • بدون مفاتيح • يشتغل أوفلاين</p>
+    </div>
+  </div>
+  <button class="icon-btn" id="btn-settings" type="button" aria-label="الإعدادات">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+  </button>
+</header>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="أقسام التطبيق">
+  <button class="tab active" data-view="build" role="tab" aria-selected="true" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11l-1 8.5 9-12h-6.5z"/></svg> بناء</button>
+  <button class="tab" data-view="library" role="tab" aria-selected="false" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5A1.8 1.8 0 0 1 5.3 5.7h3.9l2 2.4h7.5a1.8 1.8 0 0 1 1.8 1.8v8.3a1.8 1.8 0 0 1-1.8 1.8H5.3a1.8 1.8 0 0 1-1.8-1.8z"/></svg> مكتبتي</button>
+  <button class="tab" data-view="templates" role="tab" aria-selected="false" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg> قوالب</button>
+  <button class="tab" data-view="stats" role="tab" aria-selected="false" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg> إحصائيات</button>
+  <button class="tab" data-view="settings" role="tab" aria-selected="false" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg> إعدادات</button>
+</nav>
+
+<main>
+  <!-- ============================ بناء ============================ -->
+  <section class="view active" id="view-build" role="tabpanel">
+    <div class="composer card">
+      <div class="composer-head">
+        <h2>اكتب اللي عايز يتم أتمتته</h2>
+        <span class="pill">عربي طبيعي</span>
+      </div>
+      <label class="sr-only" for="prompt">وصف الأتمتة</label>
+      <textarea id="prompt" rows="3" placeholder="مثال: لما يجيلي عميل جديد ابعتله رسالة واتساب وذكرني أتابعه بعد يومين"></textarea>
+      <div class="examples" id="examples" aria-label="أمثلة جاهزة"></div>
+      <div class="composer-foot">
+        <span class="hint" id="char-count">0 حرف</span>
+        <button class="btn primary" id="btn-build" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2L4.5 13.5H11l-1 8.5 9-12h-6.5z"/></svg>
+          ابنِ السيناريو
+        </button>
+      </div>
+    </div>
+
+    <div class="empty-state" id="build-empty">
+      <div class="empty-icon"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.6 6h6.8M6 8.6v6.8M18 8.6v6.8M8.6 18h6.8"/></svg></div>
+      <h3>السيناريو بيتبني هنا</h3>
+      <p>اكتب جملة واحدة بالعامية أو الفصحى، والمحرك يستخرج المشغّل والخطوات والشروط والتوقيت، ويعرضهم سلسلة تقدر تعدّلها وتشغّلها تجريبي.</p>
+      <ul class="empty-points">
+        <li>مشغّل واضح: عميل جديد، أوردر، تحويل، رسالة، موعد، أو جدول زمني.</li>
+        <li>خطوات مرتبة بكل قناة: واتساب، إيميل، شيت، مهمة، تنبيه.</li>
+        <li>تشغيل تجريبي يكتب سجل خطوة بخطوة بدون أي إرسال فعلي.</li>
+      </ul>
+    </div>
+
+    <div class="scenario hidden" id="scenario">
+      <div class="scenario-head card">
+        <div class="scenario-title">
+          <span class="scenario-icon" id="sc-icon">⚙️</span>
+          <div>
+            <h2 id="sc-name">—</h2>
+            <p id="sc-meta">—</p>
+          </div>
+        </div>
+        <div class="confidence" id="sc-confidence" title="مدى فهم المحرك للجملة">
+          <div><span id="sc-conf-value">0%</span><small>فهم</small></div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button class="btn primary" id="btn-run" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5 18 12 8 18.5z"/></svg> تشغيل تجريبي</button>
+        <button class="btn ghost" id="btn-save" type="button">حفظ في مكتبتي</button>
+        <button class="btn ghost" id="btn-export-one" type="button">تصدير JSON</button>
+        <button class="btn ghost" id="btn-reset" type="button">سيناريو جديد</button>
+      </div>
+
+      <div class="chain" id="chain" aria-label="سلسلة الأتمتة"></div>
+      <div class="notes" id="sc-notes"></div>
+    </div>
+
+    <div class="run-panel card hidden" id="run-panel">
+      <div class="run-head">
+        <h3>سجل التشغيل التجريبي</h3>
+        <div class="run-actions">
+          <span class="badge live" id="run-status">جاهز</span>
+          <button class="icon-btn small" id="btn-close-run" type="button" aria-label="إغلاق السجل">✕</button>
+        </div>
+      </div>
+      <div class="log" id="run-log"></div>
+      <p class="run-foot">محاكاة محلية بالكامل: لا يتم إرسال أي رسالة أو تعديل أي بيانات حقيقية.</p>
+    </div>
+  </section>
+
+  <!-- ============================ مكتبتي ============================ -->
+  <section class="view" id="view-library" role="tabpanel">
+    <div class="section-head">
+      <div>
+        <h2>مكتبة السيناريوهات</h2>
+        <p>كل سيناريو حفظته، جاهز للتشغيل أو التعديل أو التصدير.</p>
+      </div>
+      <div class="library-actions">
+        <button class="btn ghost small" id="btn-import" type="button">استيراد JSON</button>
+        <button class="btn ghost small" id="btn-export-all" type="button">تصدير الكل</button>
+        <input type="file" id="file-import" accept="application/json,.json" hidden>
+      </div>
+    </div>
+    <div class="search-row">
+      <input type="search" id="library-search" placeholder="ابحث في السيناريوهات..." aria-label="بحث">
+      <span class="hint" id="library-count">0 سيناريو</span>
+    </div>
+    <div class="library-list" id="library-list"></div>
+  </section>
+
+  <!-- ============================ قوالب ============================ -->
+  <section class="view" id="view-templates" role="tabpanel">
+    <div class="section-head">
+      <div>
+        <h2>قوالب جاهزة</h2>
+        <p>ابدأ من قالب، عدّل الخطوات، واحفظه باسمك.</p>
+      </div>
+    </div>
+    <div class="template-grid" id="template-grid"></div>
+  </section>
+
+  <!-- ============================ إحصائيات ============================ -->
+  <section class="view" id="view-stats" role="tabpanel">
+    <div class="section-head">
+      <div>
+        <h2>إحصائيات الاستخدام</h2>
+        <p>أرقام محفوظة على جهازك فقط.</p>
+      </div>
+    </div>
+    <div class="stat-grid" id="stat-grid"></div>
+    <div class="card chart-card">
+      <h3>القنوات الأكثر استخداماً</h3>
+      <div class="bars" id="channel-bars"></div>
+    </div>
+    <div class="card">
+      <h3>آخر التشغيلات</h3>
+      <ul class="recent-list" id="recent-runs"></ul>
+    </div>
+  </section>
+
+  <!-- ============================ إعدادات ============================ -->
+  <section class="view" id="view-settings" role="tabpanel">
+    <div class="section-head">
+      <div>
+        <h2>الإعدادات</h2>
+        <p>كل البيانات على جهازك. مفيش حساب ولا سيرفر ولا مفتاح.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>بيانات صاحب المشروع</h3>
+      <div class="field">
+        <label for="set-owner">رقم واتساب صاحب المشروع</label>
+        <input id="set-owner" inputmode="tel" placeholder="201012345678">
+        <small>كل خطوة واتساب في التشغيل التجريبي بتفتح الشات على الرقم ده.</small>
+      </div>
+      <div class="field">
+        <label for="set-brand">اسم النشاط (يظهر في نص الرسائل)</label>
+        <input id="set-brand" placeholder="فريق العمل">
+      </div>
+      <div class="field">
+        <label for="set-speed">سرعة التشغيل التجريبي</label>
+        <select id="set-speed">
+          <option value="900">عادي</option>
+          <option value="450">سريع</option>
+          <option value="150">سريع جداً</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>المحرك</h3>
+      <div class="engine-row">
+        <span class="badge live">يعمل محلياً</span>
+        <p>المحرك العربي داخل التطبيق نفسه: يفهم الأفعال والقنوات والأوقات والشروط والأرقام بدون أي اتصال أو مفتاح. كل ما تكتب جملة أوضح، السيناريو يطلع أدق.</p>
+      </div>
+      <details class="engine-help">
+        <summary>إزاي أكتب جملة يفهمها المحرك؟</summary>
+        <ul>
+          <li><b>ابدأ بالمشغّل:</b> «لما…» أو «كل…» أو «لو…» — مثل «لما يجيلي عميل جديد».</li>
+          <li><b>اكتب الفعل:</b> ابعت، ارسل، سجل، حدث، بلغني، ذكرني، رد، حط تاج، اعمل مهمة.</li>
+          <li><b>حدد القناة:</b> واتساب، رسالة نصية، إيميل، تيليجرام، جوجل شيت، نظام العملاء، مهمة.</li>
+          <li><b>أضف الوقت:</b> فوراً، بعد نص ساعة، بعد 3 أيام، بعد أسبوع، الساعة 9 الصبح، كل يوم، كل أسبوع.</li>
+          <li><b>أضف الشرط:</b> لو مردش، لو الدفع تم، لو المبلغ أكبر من، خارج وقت الدوام.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="card danger-zone">
+      <h3>البيانات</h3>
+      <div class="btn-row">
+        <button class="btn ghost" id="btn-settings-export" type="button">تصدير كل البيانات</button>
+        <button class="btn ghost" id="btn-settings-import" type="button">استيراد بيانات</button>
+        <button class="btn danger" id="btn-reset-all" type="button">مسح كل البيانات</button>
+      </div>
+      <p class="hint">التصدير يطلع ملف JSON فيه السيناريوهات والإحصائيات، تقدر تستوردها على أي جهاز.</p>
+    </div>
+
+    <div class="card about">
+      <h3>عن التطبيق</h3>
+      <p>منشئ أتمتة بالكلام — نسخة 1.0. تطبيق ويب يعمل أوفلاين، مبني بدون مكتبات خارجية.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="app-foot">
+  <span>محرك عربي محلي</span><span class="dot">•</span><span>بدون مفاتيح</span><span class="dot">•</span><span>بياناتك على جهازك</span>
+</footer>
+
+<dialog id="edit-dialog" class="edit-dialog">
+  <form method="dialog" id="edit-form">
+    <h3>تعديل الخطوة</h3>
+    <div class="field">
+      <label for="edit-title">اسم الخطوة</label>
+      <input id="edit-title" required maxlength="60">
+    </div>
+    <div class="field">
+      <label for="edit-channel">القناة</label>
+      <select id="edit-channel"></select>
+    </div>
+    <div class="field">
+      <label for="edit-delay">التوقيت</label>
+      <select id="edit-delay">
+        <option value="0">فوراً</option>
+        <option value="5">بعد 5 دقايق</option>
+        <option value="30">بعد نص ساعة</option>
+        <option value="60">بعد ساعة</option>
+        <option value="240">بعد 4 ساعات</option>
+        <option value="1440">بعد يوم</option>
+        <option value="2880">بعد يومين</option>
+        <option value="4320">بعد 3 أيام</option>
+        <option value="10080">بعد أسبوع</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="edit-detail">الوصف</label>
+      <textarea id="edit-detail" rows="2" maxlength="160"></textarea>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn ghost" value="cancel" type="submit">إلغاء</button>
+      <button class="btn primary" value="save" type="submit" id="edit-save">حفظ التعديل</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
